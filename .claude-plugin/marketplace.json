@@ -1,0 +1,5 @@
+{
+  "name": "ski-sketch-marketplace",
+  "owner": { "name": "ski-sketch" },
+  "plugins": [{ "name": "ski-sketch", "source": "./" }]
+}
