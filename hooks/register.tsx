@@ -37,7 +37,7 @@ const { theme } = makeColors({
 const LOOK: ThemeSetArgs = {
   colors: theme,
   // Frosted panels keep text readable over the scene.
-  backdrop: { scene: 'ski', glass: { blur: 10, opacity: 0.62 } },
+  backdrop: { scene: 'ski', glass: { blur: 0, opacity: 0.5 } },
 }
 
 export const register: Register = on => {
