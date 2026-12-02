@@ -1,5 +1,5 @@
 {
-  "name": "ski-sketch-marketplace",
+  "name": "ski-sketch-mods",
   "owner": { "name": "ski-sketch" },
   "plugins": [{ "name": "ski-sketch", "source": "./" }]
 }
