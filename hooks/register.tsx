@@ -34,6 +34,13 @@ const { theme } = makeColors({
   },
 })
 
+// A plain test picture: bright stripes and a circle, no animation.
+const TEST_SCENE =
+  '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice">' +
+  '<rect width="1600" height="1000" fill="#ffd9a0"/>' +
+  '<path d="M0 700L400 300L800 650L1200 250L1600 600V1000H0Z" fill="#7aa7d9"/>' +
+  '<circle cx="1300" cy="200" r="90" fill="#e85d5d"/></svg>'
+
 const LOOK: ThemeSetArgs = {
   colors: theme,
   // Frosted panels keep text readable over the scene.
@@ -58,6 +65,12 @@ export const register: Register = on => {
   on('command.run', { command: 'ski' }, async ($, e) => {
     const arg = String((e as { args?: unknown }).args ?? '').trim().toLowerCase()
 
+    if (arg === 'test') {
+      const test = await $.theme.set({ colors: theme, backdrop: { scene: 'ski-test', glass: false } })
+
+      return { text: `Test picture set (orange sky, blue mountains, red sun). Drawn: ${test.isDrawn}. Use /ski on to go back.` }
+    }
+
     if (arg === 'off') {
       await $.theme.clear()
 
@@ -77,7 +90,8 @@ export const register: Register = on => {
       return next(e)
     }
     const { Svg } = $.ui.resolve(e)
+    const source = String((e.props as { scene?: unknown }).scene) === 'ski-test' ? TEST_SCENE : SCENE
 
-    return <Svg source={SCENE} alt="A pencil-sketch ski mountain with chairlifts and falling snow" isInteractive />
+    return <Svg source={source} alt="A pencil-sketch ski mountain with chairlifts and falling snow" isInteractive />
   })
 }
