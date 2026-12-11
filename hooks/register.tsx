@@ -63,9 +63,13 @@ export const register: Register = on => {
 
       return { text: 'Ski theme off. Type /ski on to bring it back.' }
     }
-    await $.theme.set(LOOK)
+    const set = await $.theme.set(LOOK)
 
-    return { text: 'Ski theme on. Type /ski off to turn it off.' }
+    if (!set.isDrawn) {
+      return { text: `Ski theme set, but this window does not draw it: ${set.reason}` }
+    }
+
+    return { text: 'Ski theme on (this window draws it). Type /ski off to turn it off.' }
   })
 
   on('ui.render', { component: 'Backdrop' }, ($, e, next) => {
